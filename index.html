@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="logo.png" alt="" class="nav-logo">
+            CampusCart
+        </div>
+        <div class="nav-links">
+            <a href="#" id="link-about">About</a>
+            <a href="#" id="link-products" class="active">View Products</a>
+            <a href="#" id="link-add" style="display: none;">Sell Products</a>
+            <a href="#" id="link-login">Login/Register</a>
+            <a href="#" id="link-logout" style="display: none;">Logout (<span id="user-display"></span>)</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Login/Register Section -->
+        <section id="section-auth" class="page">
+            <div class="card auth-card">
+                <h2 id="auth-title">Login</h2>
+                <p id="auth-subtitle" style="margin-bottom: 2rem; color: var(--text-muted);">Welcome back! Please enter your PRN to login.</p>
+                <form id="form-auth">
+                    <div id="register-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="input-name">Student Name</label>
+                            <input type="text" id="input-name" placeholder="e.g. John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-email">Email Address</label>
+                            <input type="email" id="input-email" placeholder="student@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-college">College Name</label>
+                            <input type="text" id="input-college" placeholder="e.g. MIT, Stanford, Campus College">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-year">Year of Study</label>
+                            <select id="input-year" style="width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: rgba(255, 255, 255, 0.6); color: var(--text-main);">
+                                <option value="">Select Year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                                <option value="5th Year">5th Year</option>
+                                <option value="Alumni">Alumni</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="group-prn">
+                        <label for="input-prn">PRN Number</label>
+                        <input type="text" id="input-prn" placeholder="Enter explicitly numeric PRN (min 8 digits)" required>
+                    </div>
+
+                    <div id="otp-fields" style="display: none; text-align: center;">
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;" id="otp-instructions">Enter the 6-digit code sent to your email.</p>
+                        <div class="form-group">
+                            <input type="text" id="input-otp" placeholder="123456" style="text-align: center; font-size: 1.5rem; letter-spacing: 0.5rem;" maxlength="6" pattern="\d{6}">
+                        </div>
+                        <button type="button" id="btn-otp-back" style="background: none; border: none; color: var(--text-muted); text-decoration: underline; cursor: pointer; margin-bottom: 1rem;">Back</button>
+                    </div>
+
+                    <small id="auth-error" class="error-msg" style="display:block; margin-bottom:1rem; text-align: center;"></small>
+                    <button type="submit" class="btn btn-primary" id="btn-auth-submit" style="width: 100%;">Login</button>
+                    <button type="submit" class="btn btn-primary" id="btn-otp-submit" style="width: 100%; display: none;">Verify Code</button>
+                </form>
+                <div id="auth-footer" style="margin-top: 1.5rem; text-align: center; border-top: 1px solid var(--border); padding-top: 1rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        <span id="auth-toggle-text">Don't have an account?</span> 
+                        <a href="#" id="auth-toggle-link" style="color: var(--primary); font-weight: bold; text-decoration: none;">Create Account</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="section-about" class="page" style="display: none;">
+            <div class="card form-card" style="max-width: 600px;">
+                <h2 style="font-size: 2rem; color: var(--primary); text-align: center;">About CampusCart</h2>
+                <div style="margin-top: 1.5rem; line-height: 1.8; color: var(--text-main);">
+                    <p><strong>CampusCart</strong> is a student-centric website that brings together academic and campus-related resources such as notes, calculators, lab materials, and useful support services in one place to make student life easier and more convenient.</p>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 2rem 0;">
+                
+                <h3 style="text-align: center; margin-bottom: 1rem;">Developer</h3>
+                <div style="background: rgba(37, 99, 235, 0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(37, 99, 235, 0.1); display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">S</div>
+                    <h4 style="font-size: 1.25rem;">scube</h4>
+                    <p style="color: var(--text-muted);">Lead Developer & UI Designer</p>
+                    <p style="margin-top: 0.5rem; text-align: center; font-size: 0.9rem;">Powered by modern HTML5, CSS3 Glassmorphism, and Supabase Cloud Database.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Products Section -->
+        <section id="section-products" class="page" style="display: none;">
+            <div class="header-action">
+                <h2>Available Items</h2>
+                <input type="text" id="input-search" placeholder="Search products..." class="search-input">
+            </div>
+            <div class="category-filters" id="category-filters" style="display: flex; gap: 0.5rem; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 0.5rem;">
+                <button class="btn-filter active" data-category="All">All Items</button>
+                <button class="btn-filter" data-category="Electronics">Electronics</button>
+                <button class="btn-filter" data-category="Books & Notes">Books & Notes</button>
+                <button class="btn-filter" data-category="Lab Equipment">Lab Equipment</button>
+                <button class="btn-filter" data-category="Hostel Stuff">Hostel Stuff</button>
+                <button class="btn-filter" data-category="Other">Other</button>
+            </div>
+            <div id="grid-products" class="grid">
+                <!-- Product cards will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- Add Product Section -->
+        <section id="section-add" class="page" style="display: none;">
+            <div class="card form-card">
+                <h2>Add a Listing</h2>
+                <form id="form-add">
+                    <div class="form-group" style="display:flex; gap:1.5rem; margin-bottom: 1.5rem;">
+                        <label
+                            style="display:flex; align-items:center; gap:0.5rem; font-weight:normal; cursor:pointer;">
+                            <input type="radio" name="listing-type" value="Sell" checked> For Sale
+                        </label>
+                        <label
+                            style="display:flex; align-items:center; gap:0.5rem; font-weight:normal; cursor:pointer;">
+                            <input type="radio" name="listing-type" value="Lend"> For Rent / Lend
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-name">Product Name</label>
+                        <input type="text" id="prod-name" placeholder="e.g., Scientific Calculator" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-category">Category</label>
+                        <select id="prod-category" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; background: rgba(255, 255, 255, 0.6); color: var(--text-main);">
+                            <option value="">Select a Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Books & Notes">Books & Notes</option>
+                            <option value="Lab Equipment">Lab Equipment</option>
+                            <option value="Hostel Stuff">Hostel Stuff</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-desc">Description</label>
+                        <textarea id="prod-desc" rows="3" placeholder="Condition, batch, etc." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-price">Price (₹)</label>
+                        <input type="number" id="prod-price" placeholder="0.00" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-age">How old is it? (e.g., 6 months, 1 year)</label>
+                        <input type="text" id="prod-age" placeholder="e.g., 1 year" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-contact">Contact Number</label>
+                        <input type="tel" id="prod-contact" placeholder="e.g., 9876543210" pattern="[0-9]{10}"
+                            title="10 digit mobile number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Accepted Payment Modes</label>
+                        <div style="display:flex; gap:1.5rem; margin-top:0.5rem;">
+                            <label
+                                style="display:flex; align-items:center; gap:0.5rem; font-weight:normal; cursor:pointer;">
+                                <input type="checkbox" name="payment-mode" value="UPI" checked> UPI
+                            </label>
+                            <label
+                                style="display:flex; align-items:center; gap:0.5rem; font-weight:normal; cursor:pointer;">
+                                <input type="checkbox" name="payment-mode" value="Cash"> Cash
+                            </label>
+                            <label
+                                style="display:flex; align-items:center; gap:0.5rem; font-weight:normal; cursor:pointer;">
+                                <input type="checkbox" name="payment-mode" value="Bank Transfer"> Bank Transfer
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-image">Product Images (You can select multiple)</label>
+                        <input type="file" id="prod-image" accept="image/*" multiple required>
+                        <div class="image-preview" id="image-preview" style="display: none;">
+                            <!-- Thumbnails will be injected here -->
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">List Product</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+
+
+</html>
